@@ -16,7 +16,7 @@ PAGES = {
 NAV = {
     "en": [("home", "Home"), ("about", "About"), ("research", "Research &amp; Frameworks"),
            ("innovation", "Innovation"), ("advisory", "Advisory &amp; Education")],
-    "es": [("home", "Inicio"), ("about", "Acerca de"), ("research", "Investigación"),
+    "es": [("home", "Inicio"), ("about", "Quiénes somos"), ("research", "Investigación"),
            ("innovation", "Innovación"), ("advisory", "Asesoría y educación")],
 }
 T = {
@@ -33,6 +33,12 @@ T = {
                tagline="La innovación comienza por comprender a las personas.", mainnav="Principal", mg="MyMemoriGems.com",
                newtab="(se abre en una pestaña nueva)", logo_alt="Logotipo de HuLux Innovations", memorigems="MemoriGems"),
 }
+
+
+# full labels where the desktop bar uses a short one (mobile menu and footer)
+NAV_FULL = {"es": {"research": "Investigación y marcos conceptuales"}}
+
+GLOBE = '<svg class="globe" aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/></svg>'
 
 
 def clean(path):
@@ -99,9 +105,11 @@ def nav(lang, key):
     up = "" if lang == "en" else "../"
     cur = "advisory" if key == "education" else key
 
-    def links(cls=""):
+    def links(full=False):
         out = []
         for k, label in NAV[lang]:
+            if full:
+                label = NAV_FULL.get(lang, {}).get(k, label)
             href = rel(lang, PAGES[k][0 if lang == "en" else 1])
             ac = ' aria-current="page"' if k == cur else ""
             out.append(f'<a href="{href}"{ac}>{label}</a>')
@@ -110,7 +118,7 @@ def nav(lang, key):
     contact_href = rel(lang, PAGES["contact"][0 if lang == "en" else 1])
     cac = ' aria-current="page"' if key == "contact" else ""
     desk = "\n      ".join(links())
-    mob = "\n  ".join(links())
+    mob = "\n  ".join(links(full=True))
     return f"""<a class="skip-link" href="#main">{t['skip']}</a>
 <!-- NAV -->
 <header class="nav">
@@ -121,7 +129,7 @@ def nav(lang, key):
     </a>
     <nav class="nav-links" aria-label="{t['mainnav']}">
       {desk}
-      <a class="lang-link" href="{oth}" hreflang="{t['other']}" lang="{t['other']}" title="{t['other_title']}">{t['other_short']}<span class="sr-only"> · {t['other_long']}</span></a>
+      <a class="lang-link" href="{oth}" hreflang="{t['other']}" lang="{t['other']}">{GLOBE}<span>{t['other_long']}</span></a>
       <a class="btn btn-primary" href="{contact_href}"{cac}>{t['contact']}</a>
     </nav>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="{t['menu_open']}" data-open-label="{t['menu_open']}" data-close-label="{t['menu_close']}"><span></span><span></span><span></span></button>
@@ -129,7 +137,7 @@ def nav(lang, key):
 </header>
 <nav class="mobile-menu" id="mobile-menu" aria-label="{t['mainnav']}">
   {mob}
-  <a class="lang-link" href="{oth}" hreflang="{t['other']}" lang="{t['other']}">{t['other_long']}</a>
+  <a class="lang-link" href="{oth}" hreflang="{t['other']}" lang="{t['other']}">{GLOBE}<span>{t['other_long']}</span></a>
   <a class="btn btn-primary" href="{contact_href}"{cac}>{t['contact']}</a>
 </nav>
 <main id="main" tabindex="-1">
@@ -139,7 +147,7 @@ def nav(lang, key):
 def footer(lang):
     t = T[lang]
     L = lambda k: rel(lang, PAGES[k][0 if lang == "en" else 1])
-    labels = dict(NAV[lang])
+    labels = dict(NAV[lang]); labels.update(NAV_FULL.get(lang, {}))
     up = "" if lang == "en" else "../"
     return f"""</main>
 

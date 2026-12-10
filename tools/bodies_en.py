@@ -11,8 +11,8 @@ HOME = dict(
     <h1 class="reveal">Innovation begins with <em>understanding people.</em></h1>
     <p class="lead reveal">HuLux Innovations is a human-centered research and innovation company exploring how communication, accessibility and technology can better support people across life's changing circumstances.</p>
     <div class="cta-row reveal">
-      <a class="btn btn-primary" href="research.html">Explore our research</a>
-      <a class="btn btn-ghost" href="memorigems.html">Meet MemoriGems™</a>
+      <a class="btn btn-primary" href="#pillars">Explore our work</a>
+      <a class="btn btn-ghost" href="#work-with-us">Work with us</a>
     </div>
   </div>
 </section>
@@ -26,7 +26,7 @@ HOME = dict(
 </section>
 
 <!-- WHY HULUX -->
-<section class="why">
+<section class="why light">
   <div class="wrap">
     <div class="grid">
       <div class="reveal">
@@ -52,22 +52,28 @@ HOME = dict(
     <span class="eyebrow reveal">How HuLux works</span>
     <h2 class="reveal">Three pillars, one commitment to people.</h2>
     <div class="p3-grid">
-      <a class="p3-card reveal" href="research.html">
+      <a class="p3-card p3-research reveal" href="research.html">
+        <span class="p3-num" aria-hidden="true">01</span>
+        <svg class="p3-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/><path d="M7.5 10.5h6M10.5 7.5v6"/></svg>
         <span class="p3-k">Research</span>
         <h3>Frameworks and inquiry</h3>
         <p>VOCES, our conceptual framework for human-centered communication, and a developing research agenda.</p>
         <span class="p3-go">Research &amp; Frameworks <span aria-hidden="true">→</span></span>
       </a>
-      <a class="p3-card reveal" href="innovation.html">
+      <a class="p3-card p3-innovation reveal" href="innovation.html">
+        <span class="p3-num" aria-hidden="true">02</span>
+        <svg class="p3-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.6 6.9 6.9 2.6-6.9 2.6L12 21.5l-2.6-6.9L2.5 12l6.9-2.6z"/></svg>
         <span class="p3-k">Innovation</span>
         <h3>Products and concepts</h3>
         <p>MemoriGems, our flagship in active development, and earlier-stage concepts, each labelled by its stage.</p>
         <span class="p3-go">Innovation <span aria-hidden="true">→</span></span>
       </a>
-      <a class="p3-card reveal" href="advisory.html">
+      <a class="p3-card p3-practice reveal" href="advisory.html">
+        <span class="p3-num" aria-hidden="true">03</span>
+        <svg class="p3-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-6l-4 3v-3h-1a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/><path d="M19 9.5h.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H19v3l-3.5-3H12"/></svg>
         <span class="p3-k">Practice</span>
-        <h3>Advisory and education</h3>
-        <p>Advisory work with healthcare organizations, and speaking and workshops, in English and Spanish.</p>
+        <h3>Advisory and professional education</h3>
+        <p>Advisory work with healthcare organizations, and talks and workshops on human-centered communication, in English and Spanish.</p>
         <span class="p3-go">Advisory &amp; Education <span aria-hidden="true">→</span></span>
       </a>
     </div>
@@ -97,18 +103,50 @@ HOME = dict(
   </div>
 </section>
 
-<!-- PATHWAYS -->
-<section class="pathways" id="start">
+<!-- WORK WITH US -->
+<section class="work light" id="work-with-us">
   <div class="wrap">
-    <span class="eyebrow reveal">Find your way in</span>
-    <h2 class="reveal">Where to start.</h2>
-    <ul class="pw-list">
-      <li class="reveal"><a href="research.html"><span class="pw-who">Researchers and academic collaborators</span><span class="pw-where">VOCES, our scholarly work and how to collaborate <span aria-hidden="true">→</span></span></a></li>
-      <li class="reveal"><a href="advisory.html"><span class="pw-who">Healthcare professionals and community organizations</span><span class="pw-where">Advisory, speaking and workshops <span aria-hidden="true">→</span></span></a></li>
-      <li class="reveal"><a href="about.html"><span class="pw-who">Grant reviewers, advisors and mentors</span><span class="pw-where">Who we are and who leads HuLux <span aria-hidden="true">→</span></span></a></li>
-      <li class="reveal"><a href="innovation.html"><span class="pw-who">Partners curious about our products</span><span class="pw-where">MemoriGems and our other concepts, by stage <span aria-hidden="true">→</span></span></a></li>
-      <li class="reveal"><a href="https://mymemorigems.com/" target="_blank" rel="noopener"><span class="pw-who">Families</span><span class="pw-where">MemoriGems and the Founding Families, at MyMemoriGems.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></span></a></li>
+    <span class="eyebrow reveal">Work with us</span>
+    <h2 class="reveal">Advisory, professional education and research collaboration.</h2>
+    <p class="lede reveal">Choose the way in that fits your organization. Every pathway is available in English and Spanish.</p>
+    <div class="work-grid">
+      <a class="work-card reveal" href="advisory.html">
+        <h3>Healthcare organizations</h3>
+        <p>Advisory on how patients, families and callers reach you and are understood.</p>
+        <span class="work-go">Advisory services <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="work-card reveal" href="research.html#collaborate">
+        <h3>Academic institutions</h3>
+        <p>Conversations about research collaboration on VOCES and human-centered communication.</p>
+        <span class="work-go">Research collaboration <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="work-card reveal" href="education.html">
+        <h3>Community organizations</h3>
+        <p>Talks and workshops on communication, aging, caregiving and connection.</p>
+        <span class="work-go">Speaking &amp; workshops <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="work-card reveal" href="education.html">
+        <h3>Organizational learning teams</h3>
+        <p>Professional education that helps teams communicate with greater understanding.</p>
+        <span class="work-go">Professional education <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <p class="work-also reveal">Families looking for MemoriGems: <a href="https://mymemorigems.com/" target="_blank" rel="noopener">MyMemoriGems.com<span class="sr-only"> (opens in a new tab)</span></a>. Grant reviewers, advisors and mentors: <a href="about.html">About HuLux</a>.</p>
+  </div>
+</section>
+
+<!-- WHERE WE STAND (short) -->
+<section class="wws" id="where-we-stand">
+  <div class="wrap">
+    <span class="eyebrow reveal">Where we stand today</span>
+    <h2 class="reveal">An early-stage company, stated plainly.</h2>
+    <ul class="wws-list reveal">
+      <li><span class="wws-k">VOCES</span><span class="wws-v">A conceptual framework, presented at the Alzheimer's Association International Conference (AAIC 2026).</span></li>
+      <li><span class="wws-k">Research</span><span class="wws-v">Conceptual so far. Empirical evaluation is planned.</span></li>
+      <li><span class="wws-k">MemoriGems</span><span class="wws-v">In active development, with Founding Families beta testing in preparation.</span></li>
+      <li><span class="wws-k">Collaboration</span><span class="wws-v">We welcome conversations with researchers and organizations.</span></li>
     </ul>
+    <p class="wws-foot reveal"><a href="about.html#where-we-stand">More on where we stand</a></p>
   </div>
 </section>
 
@@ -195,6 +233,23 @@ ABOUT = dict(
   </div>
 </section>
 
+<!-- WHERE WE STAND -->
+<section class="wws light" id="where-we-stand">
+  <div class="wrap">
+    <span class="eyebrow reveal">Where we stand today</span>
+    <h2 class="reveal">What exists today, and what comes next.</h2>
+    <ul class="wws-list reveal">
+      <li><span class="wws-k">VOCES framework</span><span class="wws-v">Conceptual development: the framework and its four principles are written down.</span></li>
+      <li><span class="wws-k">Scholarly dissemination</span><span class="wws-v">Presented at the Alzheimer's Association International Conference (AAIC 2026), July 2026.</span></li>
+      <li><span class="wws-k">Research status</span><span class="wws-v">Conceptual. VOCES has not yet been tested empirically, and empirical evaluation is planned. <span class="preview-note">[Preview only: manuscript status to be confirmed by Lisette before publication.]</span></span></li>
+      <li><span class="wws-k">MemoriGems</span><span class="wws-v">In active development. Not yet available to the public.</span></li>
+      <li><span class="wws-k">Founding Families beta testing</span><span class="wws-v">In preparation, anticipated in early 2027, subject to readiness.</span></li>
+      <li><span class="wws-k">Collaboration</span><span class="wws-v">We welcome conversations with researchers, academic institutions, and healthcare and community organizations. We will name partners only once agreements are in place.</span></li>
+    </ul>
+    <p class="wws-foot reveal">HuLux has not reported empirical findings, and MemoriGems has not been studied in clinical trials. <a href="research.html">How our research stands, stage by stage</a></p>
+  </div>
+</section>
+
 <!-- LEADERSHIP -->
 <section class="leaders" id="leadership">
   <div class="wrap">
@@ -202,15 +257,23 @@ ABOUT = dict(
     <h2 class="reveal">Who leads HuLux.</h2>
     <div class="leader-grid">
       <article class="leader-card reveal">
-        <h3>Lisette Diaz-Santiago, Ed.M.</h3>
+        <h3>Lisette Diaz-Santiago</h3>
         <p class="role">Founder &amp; Chief Executive Officer, HuLux Innovations LLC<br>Co-Founder, MemoriGems™</p>
-        <p>HuLux was founded by someone who has been in the room — across healthcare operations, patient experience, education, and research — and who has seen firsthand how communication shapes whether people feel known, valued, and cared for.</p>
-        <p>That perspective is the through-line of everything HuLux builds: a belief that the most human moments deserve the most thoughtful design, and that the people closest to the problem should shape the solution.</p>
+        <p class="bio-h">HuLux Innovations</p>
+        <p>Lisette leads HuLux's research, innovation and practice. She brings more than 14 years of multidisciplinary professional experience across healthcare, education, organizational leadership, patient experience, project management, and learning and development, with an academic background in psychology and organizational management.</p>
+        <p>Her work in healthcare operations and patient experience showed her how much communication shapes whether people feel known and cared for. That lesson runs through HuLux's human-centered design, its attention to communication accessibility, and its culturally responsive work in English and Spanish.</p>
+        <p>She developed the VOCES framework and presented the work at the Alzheimer's Association International Conference (AAIC 2026).</p>
+        <p class="bio-h">MemoriGems</p>
+        <p>As co-founder of MemoriGems, Lisette works with Edwina Castone to bring the VOCES principles into a voice-first connection platform.</p>
       </article>
       <article class="leader-card reveal">
         <h3>Edwina Castone</h3>
         <p class="role">Chief Operating Officer, HuLux Innovations LLC<br>Co-Founder, MemoriGems™</p>
-        <p class="preview-note">[Preview only: Edwina's biography will appear here once she has reviewed and approved it.]</p>
+        <p class="preview-note">[Preview only: draft for Edwina's review. It will not be published until she approves it.]</p>
+        <p class="bio-h">HuLux Innovations</p>
+        <p>As Chief Operating Officer of HuLux Innovations LLC, Edwina <span class="preview-note">[operational responsibilities, in Edwina's words]</span>.</p>
+        <p class="bio-h">MemoriGems</p>
+        <p>As co-founder of MemoriGems, Edwina brings expertise in learning, family engagement, relationship-centered support and communication. She has shaped MemoriGems from concept to reality, since before it had a name.</p>
       </article>
     </div>
     <div class="cta-row reveal"><a class="btn btn-ghost" href="contact.html">Contact HuLux</a></div>
@@ -225,7 +288,7 @@ RESEARCH = dict(
 <section class="page-hero">
   <div class="wrap">
     <span class="eyebrow reveal">Research &amp; Frameworks</span>
-    <h1 class="reveal">VOCES<sup class="tm-sup">™</sup>: a framework for communication that <em>adapts to people.</em></h1>
+    <h1 class="reveal">VOCES: a framework for communication that <em>adapts to people.</em></h1>
     <p class="reveal">VOCES is HuLux's conceptual framework for human-centered communication. It brings together research on voice, emotion, identity and relationships into a set of design principles, and a research agenda for testing them.</p>
   </div>
 </section>
@@ -238,7 +301,7 @@ RESEARCH = dict(
       <div class="reveal">
         <p class="program-q"><em>How can communication better adapt to people, rather than expecting people to adapt to communication?</em></p>
         <p>VOCES grew from that question, asked across healthcare operations, patient experience, caregiving and education. Its purpose is to help design technologies, systems and care experiences that preserve identity, continuity and meaningful relationships.</p>
-        <p><b>Voces</b> is the Spanish word for <i>voices</i>, and an acronym: <b>V</b>oz <b>O</b>rientada a la <b>C</b>ontinuidad, <b>E</b>moción y <b>S</b>ostén — voice oriented to continuity, emotion and support.</p>
+        <p><b lang="es">Voces</b> is the Spanish word for <i>voices</i>, and an acronym: <span lang="es"><b>V</b>oz <b>O</b>rientada a la <b>C</b>ontinuidad, <b>E</b>moción y <b>S</b>ostén</span> — voice oriented to continuity, emotion and support.</p>
       </div>
     </div>
   </div>
@@ -254,10 +317,10 @@ RESEARCH = dict(
         <p class="body reveal">VOCES proposes that communication designed around a familiar voice, a continuous sense of self, emotion and steady rituals can help people stay connected as circumstances change. These are theoretical propositions, drawn from published research, that the research agenda below is meant to test.</p>
       </div>
       <div class="pillars reveal">
-        <div class="pillar"><div class="es">Voz</div><div class="en">Relational voice</div><p>A familiar, relational voice as a primary emotional cue.</p></div>
-        <div class="pillar"><div class="es">Continuidad</div><div class="en">Identity continuity</div><p>Reinforcing identity, relationships, roles, and personal narrative.</p></div>
-        <div class="pillar"><div class="es">Emoción</div><div class="en">Emotion</div><p>Drawing on research suggesting that emotional processing may remain meaningful as memory changes.</p></div>
-        <div class="pillar"><div class="es">Sostén</div><div class="en">Support through ritual</div><p>Repeatable, meaningful rituals that sustain connection.</p></div>
+        <div class="pillar"><div class="es" lang="es">Voz</div><div class="en">Relational voice</div><p>A familiar, relational voice as a primary emotional cue.</p></div>
+        <div class="pillar"><div class="es" lang="es">Continuidad</div><div class="en">Identity continuity</div><p>Reinforcing identity, relationships, roles, and personal narrative.</p></div>
+        <div class="pillar"><div class="es" lang="es">Emoción</div><div class="en">Emotion</div><p>Drawing on research suggesting that emotional processing may remain meaningful as memory changes.</p></div>
+        <div class="pillar"><div class="es" lang="es">Sostén</div><div class="en">Support through ritual</div><p>Repeatable, meaningful rituals that sustain connection.</p></div>
       </div>
     </div>
   </div>

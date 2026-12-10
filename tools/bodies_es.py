@@ -9,8 +9,8 @@ HOME = dict(
     <h1 class="reveal">La innovación comienza por <em>comprender a las personas.</em></h1>
     <p class="lead reveal">HuLux Innovations es una empresa de investigación e innovación centrada en las personas que explora cómo la comunicación, la accesibilidad y la tecnología pueden apoyar mejor a las personas en las distintas circunstancias de la vida.</p>
     <div class="cta-row reveal">
-      <a class="btn btn-primary" href="investigacion.html">Conozca nuestra investigación</a>
-      <a class="btn btn-ghost" href="memorigems.html">Conozca MemoriGems™</a>
+      <a class="btn btn-primary" href="#pilares">Conozca nuestro trabajo</a>
+      <a class="btn btn-ghost" href="#colabore">Colabore con nosotros</a>
     </div>
   </div>
 </section>
@@ -24,7 +24,7 @@ HOME = dict(
 </section>
 
 <!-- WHY HULUX -->
-<section class="why">
+<section class="why light">
   <div class="wrap">
     <div class="grid">
       <div class="reveal">
@@ -36,7 +36,7 @@ HOME = dict(
         </div>
       </div>
       <div class="reveal">
-        <p>A menudo nos preguntan por qué elegimos el nombre HuLux. Une dos palabras en inglés — <b>Human</b> (humano) y <b>Light</b> (luz) — y una sola convicción: que toda persona merece ser vista a través de su humanidad, no de su diagnóstico, su edad, su idioma o sus circunstancias.</p>
+        <p>A menudo nos preguntan por qué elegimos el nombre HuLux. Une dos palabras en inglés — <b lang="en">Human</b> (humano) y <b lang="en">Light</b> (luz) — y una sola convicción: que toda persona merece ser vista a través de su humanidad, no de su diagnóstico, su edad, su idioma o sus circunstancias.</p>
         <p>Con demasiada frecuencia se les pide a las personas que se adapten a sistemas que nunca se diseñaron para ellas: en la salud, el cuidado, el envejecimiento y la comunicación diaria. HuLux existe para cambiar eso. Creamos sistemas que se adaptan a la persona.</p>
         <p>Esa convicción se convirtió en <b>VOCES</b>, nuestro marco de comunicación centrada en las personas, y da forma a <b>MemoriGems™</b>, nuestra innovación insignia. MemoriGems es el comienzo, no el todo.</p>
       </div>
@@ -50,22 +50,28 @@ HOME = dict(
     <span class="eyebrow reveal">Cómo trabaja HuLux</span>
     <h2 class="reveal">Tres pilares, un mismo compromiso con las personas.</h2>
     <div class="p3-grid">
-      <a class="p3-card reveal" href="investigacion.html">
+      <a class="p3-card p3-research reveal" href="investigacion.html">
+        <span class="p3-num" aria-hidden="true">01</span>
+        <svg class="p3-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/><path d="M7.5 10.5h6M10.5 7.5v6"/></svg>
         <span class="p3-k">Investigación</span>
         <h3>Marcos conceptuales e indagación</h3>
         <p>VOCES, nuestro marco conceptual de comunicación centrada en las personas, y una agenda de investigación en desarrollo.</p>
         <span class="p3-go">Investigación y marcos conceptuales <span aria-hidden="true">→</span></span>
       </a>
-      <a class="p3-card reveal" href="innovacion.html">
+      <a class="p3-card p3-innovation reveal" href="innovacion.html">
+        <span class="p3-num" aria-hidden="true">02</span>
+        <svg class="p3-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.6 6.9 6.9 2.6-6.9 2.6L12 21.5l-2.6-6.9L2.5 12l6.9-2.6z"/></svg>
         <span class="p3-k">Innovación</span>
         <h3>Productos y conceptos</h3>
         <p>MemoriGems, nuestra insignia en desarrollo activo, y conceptos en etapas más tempranas, cada uno identificado por su etapa.</p>
         <span class="p3-go">Innovación <span aria-hidden="true">→</span></span>
       </a>
-      <a class="p3-card reveal" href="asesoria.html">
+      <a class="p3-card p3-practice reveal" href="asesoria.html">
+        <span class="p3-num" aria-hidden="true">03</span>
+        <svg class="p3-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-6l-4 3v-3h-1a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/><path d="M19 9.5h.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H19v3l-3.5-3H12"/></svg>
         <span class="p3-k">Práctica</span>
-        <h3>Asesoría y educación</h3>
-        <p>Asesoría para organizaciones de salud, y conferencias y talleres, en inglés y en español.</p>
+        <h3>Asesoría y educación profesional</h3>
+        <p>Asesoría para organizaciones de salud, y charlas y talleres sobre comunicación centrada en las personas, en inglés y en español.</p>
         <span class="p3-go">Asesoría y educación <span aria-hidden="true">→</span></span>
       </a>
     </div>
@@ -95,18 +101,50 @@ HOME = dict(
   </div>
 </section>
 
-<!-- PATHWAYS -->
-<section class="pathways" id="comenzar">
+<!-- WORK WITH US -->
+<section class="work light" id="colabore">
   <div class="wrap">
-    <span class="eyebrow reveal">Por dónde empezar</span>
-    <h2 class="reveal">Según lo que busca.</h2>
-    <ul class="pw-list">
-      <li class="reveal"><a href="investigacion.html"><span class="pw-who">Investigadores y colaboradores académicos</span><span class="pw-where">VOCES, nuestro trabajo académico y cómo colaborar <span aria-hidden="true">→</span></span></a></li>
-      <li class="reveal"><a href="asesoria.html"><span class="pw-who">Profesionales de la salud y organizaciones comunitarias</span><span class="pw-where">Asesoría, conferencias y talleres <span aria-hidden="true">→</span></span></a></li>
-      <li class="reveal"><a href="about.html"><span class="pw-who">Evaluadores de subvenciones, asesores y mentores</span><span class="pw-where">Quiénes somos y quién dirige HuLux <span aria-hidden="true">→</span></span></a></li>
-      <li class="reveal"><a href="innovacion.html"><span class="pw-who">Aliados interesados en nuestros productos</span><span class="pw-where">MemoriGems y nuestros otros conceptos, por etapa <span aria-hidden="true">→</span></span></a></li>
-      <li class="reveal"><a href="https://mymemorigems.com/es" target="_blank" rel="noopener"><span class="pw-who">Familias</span><span class="pw-where">MemoriGems y las Familias Fundadoras, en MyMemoriGems.com <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></span></a></li>
+    <span class="eyebrow reveal">Colabore con nosotros</span>
+    <h2 class="reveal">Asesoría, educación profesional y colaboración en investigación.</h2>
+    <p class="lede reveal">Elija la vía que mejor se ajuste a su organización. Todas están disponibles en español y en inglés.</p>
+    <div class="work-grid">
+      <a class="work-card reveal" href="asesoria.html">
+        <h3>Organizaciones de salud</h3>
+        <p>Asesoría sobre cómo los pacientes, las familias y quienes llaman se comunican con su organización y se sienten comprendidos.</p>
+        <span class="work-go">Servicios de asesoría <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="work-card reveal" href="investigacion.html#collaborate">
+        <h3>Instituciones académicas</h3>
+        <p>Conversaciones sobre colaboración en investigación en torno a VOCES y la comunicación centrada en las personas.</p>
+        <span class="work-go">Colaboración en investigación <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="work-card reveal" href="education.html">
+        <h3>Organizaciones comunitarias</h3>
+        <p>Charlas y talleres sobre comunicación, envejecimiento, cuidado y conexión.</p>
+        <span class="work-go">Conferencias y talleres <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="work-card reveal" href="education.html">
+        <h3>Equipos de aprendizaje organizacional</h3>
+        <p>Educación profesional que ayuda a los equipos a comunicarse con mayor comprensión.</p>
+        <span class="work-go">Educación profesional <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <p class="work-also reveal">Familias que buscan MemoriGems: <a href="https://mymemorigems.com/es" target="_blank" rel="noopener">MyMemoriGems.com<span class="sr-only"> (se abre en una pestaña nueva)</span></a>. Evaluadores de subvenciones, asesores y mentores: <a href="about.html">Quiénes somos</a>.</p>
+  </div>
+</section>
+
+<!-- WHERE WE STAND (short) -->
+<section class="wws" id="donde-estamos">
+  <div class="wrap">
+    <span class="eyebrow reveal">Dónde estamos hoy</span>
+    <h2 class="reveal">Una empresa en sus etapas iniciales, dicho con claridad.</h2>
+    <ul class="wws-list reveal">
+      <li><span class="wws-k">VOCES</span><span class="wws-v">Un marco conceptual, presentado en la Conferencia Internacional de la <span lang="en">Alzheimer's Association</span> (AAIC 2026).</span></li>
+      <li><span class="wws-k">Investigación</span><span class="wws-v">Conceptual hasta ahora. Se planifica una evaluación empírica.</span></li>
+      <li><span class="wws-k">MemoriGems</span><span class="wws-v">En desarrollo activo, con las pruebas beta de las Familias Fundadoras en preparación.</span></li>
+      <li><span class="wws-k">Colaboración</span><span class="wws-v">Nos interesa conversar con investigadores y organizaciones.</span></li>
     </ul>
+    <p class="wws-foot reveal"><a href="about.html#donde-estamos">Más sobre dónde estamos</a></p>
   </div>
 </section>
 
@@ -121,12 +159,12 @@ HOME = dict(
 """)
 
 ABOUT = dict(
-    title="Acerca de — HuLux Innovations",
+    title="Quiénes somos — HuLux Innovations",
     desc="Quién es HuLux Innovations, por qué existe y quién la dirige: una empresa de investigación e innovación centrada en las personas.",
     body="""
 <section class="page-hero">
   <div class="wrap">
-    <span class="eyebrow reveal">Acerca de HuLux</span>
+    <span class="eyebrow reveal">Quiénes somos</span>
     <h1 class="reveal">Existimos para que las personas sean <em>atendidas donde están.</em></h1>
     <p class="reveal">HuLux Innovations es una empresa de investigación e innovación centrada en las personas que explora cómo la comunicación, la accesibilidad y la tecnología pueden apoyar mejor a las personas en las distintas circunstancias de la vida.</p>
   </div>
@@ -193,6 +231,23 @@ ABOUT = dict(
   </div>
 </section>
 
+<!-- WHERE WE STAND -->
+<section class="wws light" id="donde-estamos">
+  <div class="wrap">
+    <span class="eyebrow reveal">Dónde estamos hoy</span>
+    <h2 class="reveal">Lo que existe hoy y lo que viene.</h2>
+    <ul class="wws-list reveal">
+      <li><span class="wws-k">Marco VOCES</span><span class="wws-v">Desarrollo conceptual: el marco y sus cuatro principios están formulados por escrito.</span></li>
+      <li><span class="wws-k">Difusión académica</span><span class="wws-v">Presentado en la Conferencia Internacional de la <span lang="en">Alzheimer's Association</span> (AAIC 2026), en julio de 2026.</span></li>
+      <li><span class="wws-k">Estado de la investigación</span><span class="wws-v">Conceptual. VOCES aún no se ha evaluado de forma empírica; esa evaluación está planificada. <span class="preview-note">[Solo en la vista previa: Lisette confirmará el estado del manuscrito antes de publicar.]</span></span></li>
+      <li><span class="wws-k">MemoriGems</span><span class="wws-v">En desarrollo activo. Aún no está disponible al público.</span></li>
+      <li><span class="wws-k">Pruebas beta de las Familias Fundadoras</span><span class="wws-v">En preparación; se esperan a principios de 2027, según el estado de preparación.</span></li>
+      <li><span class="wws-k">Colaboración</span><span class="wws-v">Nos interesa conversar con investigadores, instituciones académicas y organizaciones de salud y comunitarias. Solo nombraremos aliados cuando existan acuerdos formales.</span></li>
+    </ul>
+    <p class="wws-foot reveal">HuLux no ha publicado resultados empíricos, y MemoriGems no se ha estudiado en ensayos clínicos. <a href="investigacion.html">El estado de nuestra investigación, etapa por etapa</a></p>
+  </div>
+</section>
+
 <!-- LEADERSHIP -->
 <section class="leaders" id="leadership">
   <div class="wrap">
@@ -200,15 +255,23 @@ ABOUT = dict(
     <h2 class="reveal">Quién dirige HuLux.</h2>
     <div class="leader-grid">
       <article class="leader-card reveal">
-        <h3>Lisette Diaz-Santiago, Ed.M.</h3>
+        <h3>Lisette Diaz-Santiago</h3>
         <p class="role">Fundadora y directora ejecutiva, HuLux Innovations LLC<br>Cofundadora, MemoriGems™</p>
-        <p>HuLux fue fundada por alguien que ha estado en el lugar de los hechos — en las operaciones de salud, la experiencia del paciente, la educación y la investigación — y que ha visto de primera mano cómo la comunicación determina si las personas se sienten conocidas, valoradas y cuidadas.</p>
-        <p>Esa perspectiva es el hilo conductor de todo lo que HuLux crea: la convicción de que los momentos más humanos merecen el diseño más cuidadoso, y de que las personas más cercanas al problema deben dar forma a la solución.</p>
+        <p class="bio-h">HuLux Innovations</p>
+        <p>Lisette dirige la investigación, la innovación y la práctica de HuLux. Aporta más de 14 años de experiencia profesional multidisciplinaria en la salud, la educación, el liderazgo organizacional, la experiencia del paciente, la gestión de proyectos y la capacitación y el desarrollo, con formación académica en psicología y gestión organizacional.</p>
+        <p>Su trabajo en las operaciones de salud y la experiencia del paciente le mostró cuánto influye la comunicación en que las personas se sientan conocidas y cuidadas. Esa lección guía el diseño centrado en las personas de HuLux, su atención a la accesibilidad en la comunicación y su trabajo culturalmente sensible en español y en inglés.</p>
+        <p>Desarrolló el marco VOCES y presentó el trabajo en la Conferencia Internacional de la <span lang="en">Alzheimer's Association</span> (AAIC 2026).</p>
+        <p class="bio-h">MemoriGems</p>
+        <p>Como cofundadora de MemoriGems, Lisette trabaja junto a Edwina Castone para llevar los principios de VOCES a una plataforma de conexión centrada en la voz.</p>
       </article>
       <article class="leader-card reveal">
         <h3>Edwina Castone</h3>
         <p class="role">Directora de operaciones, HuLux Innovations LLC<br>Cofundadora, MemoriGems™</p>
-        <p class="preview-note">[Solo en la vista previa: la biografía de Edwina aparecerá aquí cuando ella la haya revisado y aprobado.]</p>
+        <p class="preview-note">[Solo en la vista previa: borrador para la revisión de Edwina. No se publicará hasta que ella lo apruebe.]</p>
+        <p class="bio-h">HuLux Innovations</p>
+        <p>Como directora de operaciones de HuLux Innovations LLC, Edwina <span class="preview-note">[responsabilidades operativas, en palabras de Edwina]</span>.</p>
+        <p class="bio-h">MemoriGems</p>
+        <p>Como cofundadora de MemoriGems, Edwina aporta experiencia en el aprendizaje, la participación de las familias, el apoyo centrado en las relaciones y la comunicación. Ha dado forma a MemoriGems desde la idea hasta la realidad, desde antes de que tuviera nombre.</p>
       </article>
     </div>
     <div class="cta-row reveal"><a class="btn btn-ghost" href="contacto.html">Contacte a HuLux</a></div>
@@ -223,7 +286,7 @@ RESEARCH = dict(
 <section class="page-hero">
   <div class="wrap">
     <span class="eyebrow reveal">Investigación y marcos conceptuales</span>
-    <h1 class="reveal">VOCES<sup class="tm-sup">™</sup>: un marco para una comunicación que <em>se adapta a las personas.</em></h1>
+    <h1 class="reveal">VOCES: un marco para una comunicación que <em>se adapta a las personas.</em></h1>
     <p class="reveal">VOCES es el marco conceptual de HuLux para la comunicación centrada en las personas. Reúne investigaciones sobre la voz, la emoción, la identidad y las relaciones en un conjunto de principios de diseño, y en una agenda de investigación para ponerlos a prueba.</p>
   </div>
 </section>

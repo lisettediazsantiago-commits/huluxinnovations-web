@@ -72,12 +72,16 @@ FIX = {
         ("Book a discovery call", "Request a discovery call"),
         (' <span class="adv-badge">Most chosen</span>', ""),
         ('<p class="adv-role">CEO, HuLux Innovations™</p>', '<p class="adv-role">Founder &amp; Chief Executive Officer, HuLux Innovations LLC</p>'),
+        ("<li>8 years in healthcare and patient experience</li>", "<li>More than 14 years of multidisciplinary professional experience</li>"),
+        ("<li>M.S., Organizational Management</li>", "<li>Academic background in psychology and organizational management</li>"),
     ],
     ("advisory", "es"): [
         ("Agende una llamada inicial", "Solicite una llamada inicial"),
         ("Agende una llamada", "Solicite una llamada inicial"),
         (' <span class="adv-badge">El más elegido</span>', ""),
         ('<p class="adv-role">CEO, HuLux Innovations™</p>', '<p class="adv-role">Fundadora y directora ejecutiva, HuLux Innovations LLC</p>'),
+        ("<li>8 años en salud y experiencia del paciente</li>", "<li>Más de 14 años de experiencia profesional multidisciplinaria</li>"),
+        ("<li>Maestría en Gestión Organizacional</li>", "<li>Formación académica en psicología y gestión organizacional</li>"),
     ],
     ("education", "en"): [
         ("Lisette Diaz-Santiago</strong>, CEO of HuLux Innovations™", "Lisette Diaz-Santiago</strong>, Founder and Chief Executive Officer of HuLux Innovations"),
@@ -95,6 +99,8 @@ FIX = {
         ('alt="Lisette Diaz-Santiago, CEO of HuLux Innovations"', 'alt="Lisette Diaz-Santiago, Founder and CEO of HuLux Innovations"'),
         ("CEO, HuLux Innovations™ · Co-Founder, MemoriGems<span class=\"reg\">™</span> · Creator of the VOCES Framework",
          "Founder &amp; Chief Executive Officer, HuLux Innovations LLC · Co-Founder, MemoriGems<span class=\"reg\">™</span> · Creator of the VOCES Framework"),
+        ('\n      <a class="btn btn-ghost" href="assets/hulux-speaker-kit.pdf" download>Download Speaker Information</a>', ""),
+        ("Lisette Diaz-Santiago, Ed.M.", "Lisette Diaz-Santiago"),
         ("<li>CEO of HuLux Innovations</li>", "<li>Founder &amp; Chief Executive Officer, HuLux Innovations LLC</li>"),
         ("<li>Co-Founder of MemoriGems™</li>", "<li>Co-Founder, MemoriGems™</li>"),
         ("Drawn from an active, evolving research program.", "Drawn from an evolving research agenda."),
@@ -107,6 +113,8 @@ FIX = {
         ('alt="Lisette Diaz-Santiago, CEO de HuLux Innovations"', 'alt="Lisette Diaz-Santiago, fundadora y directora ejecutiva de HuLux Innovations"'),
         ("CEO, HuLux Innovations™ · Cofundadora, MemoriGems<span class=\"reg\">™</span> · Creadora del marco VOCES",
          "Fundadora y directora ejecutiva, HuLux Innovations LLC · Cofundadora, MemoriGems<span class=\"reg\">™</span> · Creadora del marco VOCES"),
+        ('\n      <a class="btn btn-ghost" href="../assets/hulux-speaker-kit.pdf" download>Descargar información de la conferencista (en inglés)</a>', ""),
+        ("Lisette Diaz-Santiago, Ed.M.", "Lisette Diaz-Santiago"),
         ("<li>CEO de HuLux Innovations</li>", "<li>Fundadora y directora ejecutiva, HuLux Innovations LLC</li>"),
         ("<li>Cofundadora de MemoriGems™</li>", "<li>Cofundadora, MemoriGems™</li>"),
         ("VOCES es la base de investigación detrás de HuLux. Cada producto es una aplicación distinta de un mismo marco más amplio de comunicación centrada en las personas.",
@@ -227,7 +235,7 @@ write("styles.css", css)
 write("script.js", open(os.path.join(os.path.dirname(__file__), "script.js")).read())
 
 # ---------- remove files that should not be public ----------
-for f in ("mintComfort.jpg", "lavenderRoutine.jpg", "es/placeholder.txt", "vercel.json"):
+for f in ("mintComfort.jpg", "lavenderRoutine.jpg", "es/placeholder.txt", "vercel.json", "assets/hulux-speaker-kit.pdf"):
     p = os.path.join(PUB, f)
     if os.path.exists(p):
         os.remove(p)
