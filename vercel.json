@@ -26,5 +26,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/asesoria",
+      "destination": "/es/asesoria",
+      "permanent": true
+    }
   ]
 }

@@ -1,0 +1,234 @@
+"""Build the HuLux founder-review branch from the d7b8eeb baseline.
+Run from anywhere: python3 build.py /path/to/huluxinnovations-web
+"""
+import os, re, subprocess, sys, html
+sys.path.insert(0, os.path.dirname(__file__))
+from chrome import page, PAGES, clean, SITE
+import bodies_en as EN, bodies_es as ES
+
+REPO = sys.argv[1]
+PUB = os.path.join(REPO, "public")
+BASE = "d7b8eeb"
+
+
+def base(path):
+    return subprocess.run(["git", "-C", REPO, "show", f"{BASE}:public/{path}"], capture_output=True, text=True, check=True).stdout
+
+
+def write(path, text):
+    full = os.path.join(PUB, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w").write(text)
+
+
+# ---------- new and rewritten pages ----------
+for key, name in [("home", "HOME"), ("about", "ABOUT"), ("research", "RESEARCH"), ("innovation", "INNOVATION"),
+                  ("memorigems", "MEMORIGEMS"), ("contact", "CONTACT")]:
+    for lang, mod in (("en", EN), ("es", ES)):
+        d = getattr(mod, name)
+        body = d["body"]
+        if lang == "es":
+            body = body.replace("Con<em>versemos.</em>", "<em>Conversemos.</em>")
+        path = PAGES[key][0 if lang == "en" else 1]
+        extra = ""
+        if key == "home":
+            extra = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization",'
+                     '"name":"HuLux Innovations","url":"https://huluxinnovations.com/","logo":"https://huluxinnovations.com/assets/hulux-mark.jpg",'
+                     '"sameAs":["https://www.linkedin.com/company/hulux-innovations/"]}</script>\n')
+        write(path, page(lang, key, d["title"], d["desc"], body, extra))
+
+
+# ---------- advisory and education: keep their content, apply the approved fixes ----------
+def body_of(src):
+    start = src.index("</nav>", src.index('<nav class="mobile-menu"')) + len("</nav>")
+    end = src.index("<!-- FOOTER -->") if "<!-- FOOTER -->" in src else src.index('<footer')
+    return src[start:end].strip("\n")
+
+
+def meta(src):
+    t = html.unescape(re.search(r"<title>(.*?)</title>", src).group(1))
+    d = html.unescape(re.search(r'<meta name="description" content="(.*?)">', src).group(1))
+    return t, d
+
+
+HINT = {
+    "en": '<p class="field-hint" id="{id}-hint">Please don\'t include patient information or other sensitive health details.</p>',
+    "es": '<p class="field-hint" id="{id}-hint">Por favor, no incluya información de pacientes ni otros datos de salud delicados.</p>',
+}
+SUBNAV = {
+    "en": ('<nav class="subnav reveal" aria-label="Advisory &amp; Education"><a href="advisory.html"{a}>Advisory</a><a href="education.html"{e}>Speaking &amp; Workshops</a></nav>'),
+    "es": ('<nav class="subnav reveal" aria-label="Asesoría y educación"><a href="asesoria.html"{a}>Asesoría</a><a href="education.html"{e}>Conferencias y talleres</a></nav>'),
+}
+
+COMMON = [
+    ("VOCES®", "VOCES"), ("VOCES<sup>®</sup>", "VOCES"),
+    ("MemoriGems<span class=\"reg\">®</span>", "MemoriGems<span class=\"reg\">™</span>"),
+    ("MemoriGems®", "MemoriGems™"),
+    ('src="lisette-headshot.jpg"', 'src="assets/lisette-headshot.webp" width="600" height="1048"'),
+    ('src="../lisette-headshot.jpg"', 'src="../assets/lisette-headshot.webp" width="600" height="1048"'),
+]
+FIX = {
+    ("advisory", "en"): [
+        ("Book a discovery call", "Request a discovery call"),
+        (' <span class="adv-badge">Most chosen</span>', ""),
+        ('<p class="adv-role">CEO, HuLux Innovations™</p>', '<p class="adv-role">Founder &amp; Chief Executive Officer, HuLux Innovations LLC</p>'),
+    ],
+    ("advisory", "es"): [
+        ("Agende una llamada inicial", "Solicite una llamada inicial"),
+        ("Agende una llamada", "Solicite una llamada inicial"),
+        (' <span class="adv-badge">El más elegido</span>', ""),
+        ('<p class="adv-role">CEO, HuLux Innovations™</p>', '<p class="adv-role">Fundadora y directora ejecutiva, HuLux Innovations LLC</p>'),
+    ],
+    ("education", "en"): [
+        ("Lisette Diaz-Santiago</strong>, CEO of HuLux Innovations™", "Lisette Diaz-Santiago</strong>, Founder and Chief Executive Officer of HuLux Innovations"),
+        ('<a class="t-more" href="#inquire">Learn more →</a>', '<a class="t-more" href="#inquire">Ask about this talk →</a>'),
+        ("Why a familiar, trusted voice can steady us before medicine or treatment ever begins — and how communication itself can become a first intervention.",
+         "Why a familiar, trusted voice matters from the very first conversation — and how communication shapes the experience of care."),
+        ("VOCES is the research foundation behind HuLux. Each product is a different application of one larger human-centered communication framework.",
+         "VOCES is the conceptual framework at the heart of HuLux's communication and care work. MemoriGems and Tethra each apply its principles in a different setting."),
+        ("The human-centered research foundation — how identity, voice, trust, and emotion shape understanding.",
+         "A conceptual framework for how identity, voice, trust and emotion shape understanding."),
+        ("Voice-first identity preservation and emotional connection in dementia care.",
+         "Voice-first connection for people living with early to mild stages of dementia and those who accompany them."),
+        ("New tools across healthcare, aging, caregiving, and human connection — each rooted in the same framework.",
+         "Possible future tools in healthcare, aging, caregiving and human connection."),
+        ('alt="Lisette Diaz-Santiago, CEO of HuLux Innovations"', 'alt="Lisette Diaz-Santiago, Founder and CEO of HuLux Innovations"'),
+        ("CEO, HuLux Innovations™ · Co-Founder, MemoriGems<span class=\"reg\">™</span> · Creator of the VOCES Framework",
+         "Founder &amp; Chief Executive Officer, HuLux Innovations LLC · Co-Founder, MemoriGems<span class=\"reg\">™</span> · Creator of the VOCES Framework"),
+        ("<li>CEO of HuLux Innovations</li>", "<li>Founder &amp; Chief Executive Officer, HuLux Innovations LLC</li>"),
+        ("<li>Co-Founder of MemoriGems™</li>", "<li>Co-Founder, MemoriGems™</li>"),
+        ("Drawn from an active, evolving research program.", "Drawn from an evolving research agenda."),
+        ("Voice-first identity preservation for people living with dementia.", "Voice-first connection for people living with early to mild stages of dementia."),
+        ("The human-centered framework behind everything HuLux builds.", "The conceptual framework behind HuLux's communication and care work."),
+    ],
+    ("education", "es"): [
+        ("Lisette Diaz-Santiago</strong>, CEO de HuLux Innovations™", "Lisette Diaz-Santiago</strong>, fundadora y directora ejecutiva de HuLux Innovations"),
+        ('<a class="t-more" href="#inquire">Más información →</a>', '<a class="t-more" href="#inquire">Pregunte por esta charla →</a>'),
+        ('alt="Lisette Diaz-Santiago, CEO de HuLux Innovations"', 'alt="Lisette Diaz-Santiago, fundadora y directora ejecutiva de HuLux Innovations"'),
+        ("CEO, HuLux Innovations™ · Cofundadora, MemoriGems<span class=\"reg\">™</span> · Creadora del marco VOCES",
+         "Fundadora y directora ejecutiva, HuLux Innovations LLC · Cofundadora, MemoriGems<span class=\"reg\">™</span> · Creadora del marco VOCES"),
+        ("<li>CEO de HuLux Innovations</li>", "<li>Fundadora y directora ejecutiva, HuLux Innovations LLC</li>"),
+        ("<li>Cofundadora de MemoriGems™</li>", "<li>Cofundadora, MemoriGems™</li>"),
+        ("VOCES es la base de investigación detrás de HuLux. Cada producto es una aplicación distinta de un mismo marco más amplio de comunicación centrada en las personas.",
+         "VOCES es el marco conceptual en el centro del trabajo de comunicación y cuidado de HuLux. MemoriGems y Tethra aplican sus principios, cada uno en un contexto distinto."),
+        ("La base de investigación centrada en las personas — cómo la identidad, la voz, la confianza y la emoción moldean la comprensión.",
+         "Un marco conceptual sobre cómo la identidad, la voz, la confianza y la emoción moldean la comprensión."),
+        ("Nutrida por un programa de investigación activo y en evolución.", "Nutrida por una agenda de investigación en evolución."),
+    ],
+}
+
+
+def patch(key, lang, meta_fix=None):
+    path = PAGES[key][0 if lang == "en" else 1]
+    src = base(path)
+    title, desc = meta(src)
+    body = body_of(src)
+    for a, b in COMMON + FIX[(key, lang)]:
+        body = body.replace(a, b)
+    # Spanish Borrowed Courage line: replace whatever follows the known opening
+    if key == "education" and lang == "es":
+        body = re.sub(r"Por qué una voz familiar y de confianza puede darnos calma[^<]*",
+                      "Por qué una voz familiar y de confianza importa desde la primera conversación — y cómo la comunicación moldea la experiencia del cuidado.", body)
+        for a, b in [("Preservación de la identidad basada en la voz para personas que viven con demencia.", "Conexión centrada en la voz para personas que viven con demencia en sus etapas iniciales o leves."),
+                     ("Preservación de la identidad basada en la voz y conexión emocional en el cuidado de la demencia.", "Conexión centrada en la voz para personas que viven con demencia en sus etapas iniciales o leves y para quienes las acompañan."),
+                     ("Nuevas herramientas para la salud, el envejecimiento, el cuidado y la conexión humana — todas arraigadas en el mismo marco.", "Posibles herramientas futuras para la salud, el envejecimiento, el cuidado y la conexión humana."),
+                     ("El marco centrado en las personas detrás de todo lo que HuLux construye.", "El marco conceptual detrás del trabajo de comunicación y cuidado de HuLux.")]:
+            assert a in body, a
+            body = body.replace(a, b)
+    # patient-information hint above each message box
+    for tid in ("a-msg", "s-msg"):
+        if f'id="{tid}"' in body:
+            body = re.sub(rf'(<label for="{tid}">.*?</label>)(<textarea id="{tid}")',
+                          lambda m: m.group(1) + HINT[lang].format(id=tid) + m.group(2).replace("<textarea", f'<textarea aria-describedby="{tid}-hint"'), body, count=1)
+    # forms on these pages: say which language the sender used
+    body = body.replace('<input type="hidden" name="_subject"', f'<input type="hidden" name="language" value="{"English" if lang=="en" else "Español"}">\n      <input type="hidden" name="_subject"', 1)
+    # sub-navigation inside the page hero
+    sn = SUBNAV[lang].format(a=' aria-current="page"' if key == "advisory" else "", e=' aria-current="page"' if key == "education" else "")
+    body = re.sub(r'(<section class="page-hero[^"]*">\s*<div class="wrap">)', lambda m: m.group(1) + "\n    " + sn, body, count=1)
+    if meta_fix:
+        for a, b in meta_fix:
+            desc = desc.replace(a, b)
+    write(path, page(lang, key, html.escape(title, quote=True), html.escape(desc, quote=True), body))
+    return body
+
+
+patch("advisory", "en"); patch("advisory", "es")
+patch("education", "en", [("Lisette Diaz-Santiago, CEO of HuLux Innovations", "Lisette Diaz-Santiago, Founder and CEO of HuLux Innovations")])
+patch("education", "es", [("Lisette Diaz-Santiago, CEO de HuLux Innovations", "Lisette Diaz-Santiago, fundadora y directora ejecutiva de HuLux Innovations")])
+
+# ---------- 404 ----------
+write("404.html", """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found · Página no encontrada — HuLux Innovations</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/jpeg" href="/assets/hulux-mark.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="nav scrolled"><div class="wrap"><a class="brand" href="/"><img src="/assets/hulux-mark.jpg" alt="HuLux Innovations"><span class="btext">Hu<b>Lux</b> Innovations<sup class="tm">™</sup></span></a></div></header>
+<main id="main" class="nf">
+  <div class="wrap nf-grid">
+    <section class="nf-block" id="nf-en" lang="en">
+      <span class="eyebrow">404</span>
+      <h1>We can't find that page.</h1>
+      <p>It may have moved, or the address may be mistyped.</p>
+      <p class="nf-links"><a class="btn btn-primary" href="/">Go to the homepage</a> <a class="btn btn-ghost" href="/contact">Contact us</a></p>
+    </section>
+    <section class="nf-block" id="nf-es" lang="es">
+      <span class="eyebrow">404</span>
+      <h2 class="nf-h">No encontramos esa página.</h2>
+      <p>Puede que se haya movido o que la dirección tenga un error.</p>
+      <p class="nf-links"><a class="btn btn-primary" href="/es">Ir a la página de inicio</a> <a class="btn btn-ghost" href="/es/contacto">Contáctenos</a></p>
+    </section>
+  </div>
+</main>
+<script>
+// Spanish addresses show Spanish first
+if (location.pathname.indexOf('/es') === 0) {
+  var g = document.querySelector('.nf-grid'), es = document.getElementById('nf-es'), en = document.getElementById('nf-en');
+  g.insertBefore(es, en);
+  document.documentElement.lang = 'es';
+  var h1 = en.querySelector('h1'), h2 = es.querySelector('h2');
+  var n1 = document.createElement('h2'); n1.className = 'nf-h'; n1.textContent = h1.textContent; h1.replaceWith(n1);
+  var n2 = document.createElement('h1'); n2.textContent = h2.textContent; h2.replaceWith(n2);
+  document.title = 'Página no encontrada · Page not found — HuLux Innovations';
+}
+</script>
+</body>
+</html>
+""")
+
+# ---------- sitemap and robots ----------
+urls = []
+for key, (en, es) in PAGES.items():
+    for me in (en, es):
+        urls.append(f"""  <url>
+    <loc>{clean(me)}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{clean(en)}"/>
+    <xhtml:link rel="alternate" hreflang="es" href="{clean(es)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{clean(en)}"/>
+  </url>""")
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
+write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+
+# ---------- styles ----------
+css = base("styles.css")
+css = css.replace(".reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}",
+                  ".js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}")
+css = css.replace(".reveal.in{opacity:1;transform:none}", ".js .reveal.in{opacity:1;transform:none}")
+css += open(os.path.join(os.path.dirname(__file__), "additions.css")).read()
+write("styles.css", css)
+
+# ---------- script ----------
+write("script.js", open(os.path.join(os.path.dirname(__file__), "script.js")).read())
+
+# ---------- remove files that should not be public ----------
+for f in ("mintComfort.jpg", "lavenderRoutine.jpg", "es/placeholder.txt", "vercel.json"):
+    p = os.path.join(PUB, f)
+    if os.path.exists(p):
+        os.remove(p)
+print("built")
