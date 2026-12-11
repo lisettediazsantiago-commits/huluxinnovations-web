@@ -26,5 +26,27 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/asesoria",
+      "destination": "/es/asesoria",
+      "permanent": true
+    },
+    {
+      "source": "/contacto",
+      "destination": "/es/contacto",
+      "permanent": true
+    },
+    {
+      "source": "/investigacion",
+      "destination": "/es/investigacion",
+      "permanent": true
+    },
+    {
+      "source": "/innovacion",
+      "destination": "/es/innovacion",
+      "permanent": true
+    }
   ]
 }
