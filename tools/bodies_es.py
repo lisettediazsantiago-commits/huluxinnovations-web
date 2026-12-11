@@ -10,7 +10,7 @@ HOME = dict(
     <p class="lead reveal">HuLux Innovations es una empresa de investigación e innovación centrada en las personas que explora cómo la comunicación, la accesibilidad y la tecnología pueden apoyar mejor a las personas en las distintas circunstancias de la vida.</p>
     <div class="cta-row reveal">
       <a class="btn btn-primary" href="#pilares">Conozca nuestro trabajo</a>
-      <a class="btn btn-ghost" href="#colabore">Colabore con nosotros</a>
+      <a class="btn btn-ghost" href="#colabore">Trabajemos juntos</a>
     </div>
   </div>
 </section>
@@ -104,7 +104,7 @@ HOME = dict(
 <!-- WORK WITH US -->
 <section class="work light" id="colabore">
   <div class="wrap">
-    <span class="eyebrow reveal">Colabore con nosotros</span>
+    <span class="eyebrow reveal">Trabajemos juntos</span>
     <h2 class="reveal">Asesoría, educación profesional y colaboración en investigación.</h2>
     <p class="lede reveal">Elija la vía que mejor se ajuste a su organización. Todas están disponibles en español y en inglés.</p>
     <div class="work-grid">
@@ -239,7 +239,7 @@ ABOUT = dict(
     <ul class="wws-list reveal">
       <li><span class="wws-k">Marco VOCES</span><span class="wws-v">Desarrollo conceptual: el marco y sus cuatro principios están formulados por escrito.</span></li>
       <li><span class="wws-k">Difusión académica</span><span class="wws-v">Presentado en la Conferencia Internacional de la <span lang="en">Alzheimer's Association</span> (AAIC 2026), en julio de 2026.</span></li>
-      <li><span class="wws-k">Estado de la investigación</span><span class="wws-v">Conceptual. VOCES aún no se ha evaluado de forma empírica; esa evaluación está planificada. <span class="preview-note">[Solo en la vista previa: Lisette confirmará el estado del manuscrito antes de publicar.]</span></span></li>
+      <li><span class="wws-k">Estado de la investigación</span><span class="wws-v">Conceptual. VOCES aún no se ha evaluado de forma empírica; esa evaluación está planificada. Un manuscrito que describe el marco está en revisión por pares.</span></li>
       <li><span class="wws-k">MemoriGems</span><span class="wws-v">En desarrollo activo. Aún no está disponible al público.</span></li>
       <li><span class="wws-k">Pruebas beta de las Familias Fundadoras</span><span class="wws-v">En preparación; se esperan a principios de 2027, según el estado de preparación.</span></li>
       <li><span class="wws-k">Colaboración</span><span class="wws-v">Nos interesa conversar con investigadores, instituciones académicas y organizaciones de salud y comunitarias. Solo nombraremos aliados cuando existan acuerdos formales.</span></li>
@@ -255,7 +255,7 @@ ABOUT = dict(
     <h2 class="reveal">Quién dirige HuLux.</h2>
     <div class="leader-grid">
       <article class="leader-card reveal">
-        <h3>Lisette Diaz-Santiago</h3>
+        <h3>Lisette Diaz-Santiago, M.Ed.</h3>
         <p class="role">Fundadora y directora ejecutiva, HuLux Innovations LLC<br>Cofundadora, MemoriGems™</p>
         <p class="bio-h">HuLux Innovations</p>
         <p>Lisette dirige la investigación, la innovación y la práctica de HuLux. Aporta más de 14 años de experiencia profesional multidisciplinaria en la salud, la educación, el liderazgo organizacional, la experiencia del paciente, la gestión de proyectos y la capacitación y el desarrollo, con formación académica en psicología y gestión organizacional.</p>
@@ -267,11 +267,6 @@ ABOUT = dict(
       <article class="leader-card reveal">
         <h3>Edwina Castone</h3>
         <p class="role">Directora de operaciones, HuLux Innovations LLC<br>Cofundadora, MemoriGems™</p>
-        <p class="preview-note">[Solo en la vista previa: borrador para la revisión de Edwina. No se publicará hasta que ella lo apruebe.]</p>
-        <p class="bio-h">HuLux Innovations</p>
-        <p>Como directora de operaciones de HuLux Innovations LLC, Edwina <span class="preview-note">[responsabilidades operativas, en palabras de Edwina]</span>.</p>
-        <p class="bio-h">MemoriGems</p>
-        <p>Como cofundadora de MemoriGems, Edwina aporta experiencia en el aprendizaje, la participación de las familias, el apoyo centrado en las relaciones y la comunicación. Ha dado forma a MemoriGems desde la idea hasta la realidad, desde antes de que tuviera nombre.</p>
       </article>
     </div>
     <div class="cta-row reveal"><a class="btn btn-ghost" href="contacto.html">Contacte a HuLux</a></div>
@@ -573,7 +568,7 @@ CONTACT = dict(
   <div class="wrap">
     <span class="eyebrow reveal">Contacto</span>
     <h1 class="reveal">Con<em>versemos.</em></h1>
-    <p class="reveal">Cuéntenos un poco sobre usted y lo que tiene en mente. Para asesoría o conferencias, también puede usar los formularios de las páginas de <a class="inline" href="asesoria.html#inquire">Asesoría</a> y de <a class="inline" href="education.html#inquire">Conferencias y talleres</a>.</p>
+    <p class="reveal">Comparta algunos datos y elija un tema, y le responderemos por correo electrónico. Para asesoría o conferencias, también puede usar los formularios de las páginas de <a class="inline" href="asesoria.html#inquire">Asesoría</a> y de <a class="inline" href="education.html#inquire">Conferencias y talleres</a>.</p>
   </div>
 </section>
 
@@ -609,7 +604,7 @@ CONTACT = dict(
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="req-note"><span aria-hidden="true">*</span> Obligatorio</p>
       <div class="actions">
-        <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+        <button class="btn btn-primary" type="submit">Enviar consulta</button>
         <span class="alt">¿Prefiere el correo electrónico? <a href="mailto:lisettediazsantiago@huluxinnovations.com">lisettediazsantiago@huluxinnovations.com</a></span>
       </div>
       <p class="form-status" role="status" aria-live="polite"></p>

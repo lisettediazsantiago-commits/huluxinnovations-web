@@ -23,13 +23,13 @@ T = {
     "en": dict(contact="Contact", skip="Skip to main content", menu_open="Open menu", menu_close="Close menu",
                other="es", other_short="ES", other_long="Español", other_title="Ver en español",
                explore="Explore", org="Organization", connect="Connect", leadership="Leadership",
-               email="Email", rights="© 2026 HuLux Innovations, LLC. All rights reserved.",
+               email="Email", rights="© 2026 HuLux Innovations LLC. All rights reserved.",
                tagline="Innovation begins with understanding people.", mainnav="Main", mg="MyMemoriGems.com",
                newtab="(opens in a new tab)", logo_alt="HuLux Innovations mark", memorigems="MemoriGems"),
     "es": dict(contact="Contacto", skip="Saltar al contenido principal", menu_open="Abrir menú", menu_close="Cerrar menú",
                other="en", other_short="EN", other_long="English", other_title="View in English",
                explore="Explorar", org="Organización", connect="Contacto", leadership="Liderazgo",
-               email="Correo electrónico", rights="© 2026 HuLux Innovations, LLC. Todos los derechos reservados.",
+               email="Correo electrónico", rights="© 2026 HuLux Innovations LLC. Todos los derechos reservados.",
                tagline="La innovación comienza por comprender a las personas.", mainnav="Principal", mg="MyMemoriGems.com",
                newtab="(se abre en una pestaña nueva)", logo_alt="Logotipo de HuLux Innovations", memorigems="MemoriGems"),
 }
@@ -86,9 +86,7 @@ def head(lang, key, title, desc, extra=""):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{up}assets/fonts.css">
 <link rel="stylesheet" href="{up}styles.css">
 {extra}</head>
 <body>

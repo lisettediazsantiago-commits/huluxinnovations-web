@@ -21,9 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -61,7 +59,7 @@
   <div class="wrap">
     <span class="eyebrow reveal">Contact</span>
     <h1 class="reveal">Let's <em>talk.</em></h1>
-    <p class="reveal">Tell us a little about yourself and what you have in mind. For advisory work or speaking, you can also use the forms on the <a class="inline" href="advisory.html#inquire">Advisory</a> and <a class="inline" href="education.html#inquire">Speaking &amp; Workshops</a> pages.</p>
+    <p class="reveal">Share a few details and choose a topic, and we'll reply by email. For advisory work or speaking, you can also use the forms on the <a class="inline" href="advisory.html#inquire">Advisory</a> and <a class="inline" href="education.html#inquire">Speaking &amp; Workshops</a> pages.</p>
   </div>
 </section>
 
@@ -77,7 +75,6 @@
       </div>
       <div class="row2">
         <div class="field"><label for="f-org">Organization</label><input id="f-org" name="organization" type="text" autocomplete="organization"></div>
-        <div class="field"><label for="f-role">Role or title</label><input id="f-role" name="role" type="text" autocomplete="organization-title"></div>
       </div>
       <div class="field"><label for="f-interest">I'm interested in <span class="req" aria-hidden="true">*</span></label>
         <select id="f-interest" name="interest" required>
@@ -91,13 +88,11 @@
           <option value="Something else">Something else</option>
         </select>
       </div>
-      <div class="field"><label for="f-msg">Your message <span class="req" aria-hidden="true">*</span></label>
-        <p class="field-hint" id="f-msg-hint">Please don't include patient information or other sensitive health details.</p>
-        <textarea id="f-msg" name="message" required aria-describedby="f-msg-hint"></textarea></div>
+      <p class="field-hint form-caution">Please don't include patient information or other sensitive health details. We'll reply by email to continue the conversation.</p>
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="req-note"><span aria-hidden="true">*</span> Required</p>
       <div class="actions">
-        <button class="btn btn-primary" type="submit">Send message</button>
+        <button class="btn btn-primary" type="submit">Send inquiry</button>
         <span class="alt">Prefer email? <a href="mailto:lisettediazsantiago@huluxinnovations.com">lisettediazsantiago@huluxinnovations.com</a></span>
       </div>
       <p class="form-status" role="status" aria-live="polite"></p>
@@ -125,7 +120,7 @@
       </div>
     </div>
     <div class="bottom">
-      <span>© 2026 HuLux Innovations, LLC. All rights reserved.</span>
+      <span>© 2026 HuLux Innovations LLC. All rights reserved.</span>
     </div>
   </div>
 </footer>

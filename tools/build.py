@@ -1,7 +1,7 @@
 """Build the HuLux founder-review branch from the d7b8eeb baseline.
 Run from anywhere: python3 build.py /path/to/huluxinnovations-web
 """
-import os, re, subprocess, sys, html
+import os, shutil, re, subprocess, sys, html
 sys.path.insert(0, os.path.dirname(__file__))
 from chrome import page, PAGES, clean, SITE
 import bodies_en as EN, bodies_es as ES
@@ -15,7 +15,33 @@ def base(path):
     return subprocess.run(["git", "-C", REPO, "show", f"{BASE}:public/{path}"], capture_output=True, text=True, check=True).stdout
 
 
+CAUTION = {
+    "en": "Please don't include patient information or other sensitive health details. We'll reply by email to continue the conversation.",
+    "es": "Por favor, no incluya información de pacientes ni otros datos de salud delicados. Le responderemos por correo electrónico para continuar la conversación.",
+}
+
+
+def reduce_forms(html):
+    """Reduced inquiry form (FM-02, founder decision 11 Dec): no free-text fields.
+    Keeps name, email, optional organization and the existing select menus."""
+    if "<form" not in html:
+        return html
+    lang = "es" if 'lang="es"' in html[:200] else "en"
+    # free-text message box and its hint
+    html = re.sub(r'\n\s*<div class="field"><label for="[a-z]-msg">.*?</textarea></div>', "", html, flags=re.S)
+    # other free-text fields: role (contact), audience (education)
+    html = re.sub(r'\n\s*<div class="field"><label for="(?:f-role|s-aud)">[^\n]*?</div>', "", html)
+    # organization stays optional everywhere
+    html = re.sub(r'(<input id="[a-z]-org" name="organization"[^>]*?) required', r"\1", html)
+    # one caution above the send button, read with the form's fields
+    html = html.replace('<input class="hp" type="text" name="_gotcha"',
+                        f'<p class="field-hint form-caution">{CAUTION[lang]}</p>\n      <input class="hp" type="text" name="_gotcha"')
+    return html
+
+
 def write(path, text):
+    if path.endswith(".html"):
+        text = reduce_forms(text).replace("HuLux Innovations, LLC", "HuLux Innovations LLC")
     full = os.path.join(PUB, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w").write(text)
@@ -72,6 +98,16 @@ FIX = {
         ("Book a discovery call", "Request a discovery call"),
         (' <span class="adv-badge">Most chosen</span>', ""),
         ('<p class="adv-role">CEO, HuLux Innovations™</p>', '<p class="adv-role">Founder &amp; Chief Executive Officer, HuLux Innovations LLC</p>'),
+        # inquiry-based terms (AD-07, founder decision 11 Dec)
+        ('<span class="price">From $3,000</span><span class="time">About 2 to 3 weeks</span>', '<span class="price">Pricing on request</span><span class="time">Timeline set in your proposal</span>'),
+        ('<span class="price">Scoped to your organization</span><span class="time">Usually 4 to 6 weeks</span>', '<span class="price">Pricing on request</span><span class="time">Timeline set in your proposal</span>'),
+        ('<span class="price">Monthly, scoped to your needs</span>', '<span class="price">Pricing on request</span>'),
+        ("Role-play sessions with your team, then 30 days of support while it settles in.", "Role-play sessions with your team, with follow-up support agreed in your proposal."),
+        ("We build the system with your team, train them, and stay for the first 30 days.", "We build the system with your team, train them, and support the transition as agreed in your proposal."),
+        ("two training sessions · 30 days of support", "two training sessions · follow-up support as agreed"),
+        ("A short note about your organization and your patients is enough. We'll reply within two business days to set up a discovery call.", "A few details about your organization are enough. We'll reply by email to arrange a discovery call."),
+        ("We read every message personally and will reply within two business days.", "We read every message personally."),
+        ("Every tier is available in English, Spanish, or both.", "Every engagement starts with a written proposal that sets out scope, fees, timeline and follow-up support. Every tier is available in English, Spanish, or both."),
         ("<li>8 years in healthcare and patient experience</li>", "<li>More than 14 years of multidisciplinary professional experience</li>"),
         ("<li>M.S., Organizational Management</li>", "<li>Academic background in psychology and organizational management</li>"),
     ],
@@ -80,6 +116,15 @@ FIX = {
         ("Agende una llamada", "Solicite una llamada inicial"),
         (' <span class="adv-badge">El más elegido</span>', ""),
         ('<p class="adv-role">CEO, HuLux Innovations™</p>', '<p class="adv-role">Fundadora y directora ejecutiva, HuLux Innovations LLC</p>'),
+        ('<span class="price">Desde $3,000</span><span class="time">Unas 2 a 3 semanas</span>', '<span class="price">Precio a solicitud</span><span class="time">Plazo según su propuesta</span>'),
+        ('<span class="price">Según su organización</span><span class="time">Normalmente 4 a 6 semanas</span>', '<span class="price">Precio a solicitud</span><span class="time">Plazo según su propuesta</span>'),
+        ('<span class="price">Mensual, según sus necesidades</span>', '<span class="price">Precio a solicitud</span>'),
+        ("Sesiones de práctica con su equipo y 30 días de apoyo mientras se adapta.", "Sesiones de práctica con su equipo, con apoyo de seguimiento acordado en su propuesta."),
+        ("Construimos el sistema con su equipo, lo capacitamos y le acompañamos los primeros 30 días.", "Construimos el sistema con su equipo, lo capacitamos y le acompañamos en la transición según lo acordado en su propuesta."),
+        ("dos capacitaciones · 30 días de apoyo", "dos capacitaciones · apoyo de seguimiento según lo acordado"),
+        ("Basta con una nota breve sobre su organización y sus pacientes. Le responderemos en un plazo de dos días laborables para agendar una llamada inicial.", "Bastan unos datos sobre su organización. Le responderemos por correo electrónico para coordinar una llamada inicial."),
+        ("Leemos cada mensaje personalmente y le responderemos en un plazo de dos días laborables.", "Leemos cada mensaje personalmente."),
+        ("Cada nivel está disponible en inglés, en español o en ambos.", "Cada colaboración comienza con una propuesta escrita que establece el alcance, los honorarios, el plazo y el apoyo de seguimiento. Cada nivel está disponible en inglés, en español o en ambos."),
         ("<li>8 años en salud y experiencia del paciente</li>", "<li>Más de 14 años de experiencia profesional multidisciplinaria</li>"),
         ("<li>Maestría en Gestión Organizacional</li>", "<li>Formación académica en psicología y gestión organizacional</li>"),
     ],
@@ -100,7 +145,9 @@ FIX = {
         ("CEO, HuLux Innovations™ · Co-Founder, MemoriGems<span class=\"reg\">™</span> · Creator of the VOCES Framework",
          "Founder &amp; Chief Executive Officer, HuLux Innovations LLC · Co-Founder, MemoriGems<span class=\"reg\">™</span> · Creator of the VOCES Framework"),
         ('\n      <a class="btn btn-ghost" href="assets/hulux-speaker-kit.pdf" download>Download Speaker Information</a>', ""),
-        ("Lisette Diaz-Santiago, Ed.M.", "Lisette Diaz-Santiago"),
+        ("Lisette Diaz-Santiago, Ed.M.", "Lisette Diaz-Santiago, M.Ed."),
+        ("Independent researcher", "Independent Scholar"),
+        ("Tell us about your event and audience, and we'll be in touch to shape a session that fits.", "Share a few details about your event, and we'll be in touch by email to shape a session that fits."),
         ("<li>CEO of HuLux Innovations</li>", "<li>Founder &amp; Chief Executive Officer, HuLux Innovations LLC</li>"),
         ("<li>Co-Founder of MemoriGems™</li>", "<li>Co-Founder, MemoriGems™</li>"),
         ("Drawn from an active, evolving research program.", "Drawn from an evolving research agenda."),
@@ -114,7 +161,9 @@ FIX = {
         ("CEO, HuLux Innovations™ · Cofundadora, MemoriGems<span class=\"reg\">™</span> · Creadora del marco VOCES",
          "Fundadora y directora ejecutiva, HuLux Innovations LLC · Cofundadora, MemoriGems<span class=\"reg\">™</span> · Creadora del marco VOCES"),
         ('\n      <a class="btn btn-ghost" href="../assets/hulux-speaker-kit.pdf" download>Descargar información de la conferencista (en inglés)</a>', ""),
-        ("Lisette Diaz-Santiago, Ed.M.", "Lisette Diaz-Santiago"),
+        ("Lisette Diaz-Santiago, Ed.M.", "Lisette Diaz-Santiago, M.Ed."),
+        ("Investigadora independiente", "Académica independiente"),
+        ("Cuéntenos sobre su evento y su público, y nos comunicaremos con usted para diseñar una sesión a su medida.", "Comparta algunos datos sobre su evento y nos comunicaremos con usted por correo electrónico para diseñar una sesión a su medida."),
         ("<li>CEO de HuLux Innovations</li>", "<li>Fundadora y directora ejecutiva, HuLux Innovations LLC</li>"),
         ("<li>Cofundadora de MemoriGems™</li>", "<li>Cofundadora, MemoriGems™</li>"),
         ("VOCES es la base de investigación detrás de HuLux. Cada producto es una aplicación distinta de un mismo marco más amplio de comunicación centrada en las personas.",
@@ -173,7 +222,7 @@ write("404.html", """<!DOCTYPE html>
 <title>Page not found · Página no encontrada — HuLux Innovations</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/jpeg" href="/assets/hulux-mark.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -230,6 +279,15 @@ css = css.replace(".reveal{opacity:0;transform:translateY(24px);transition:opaci
 css = css.replace(".reveal.in{opacity:1;transform:none}", ".js .reveal.in{opacity:1;transform:none}")
 css += open(os.path.join(os.path.dirname(__file__), "additions.css")).read()
 write("styles.css", css)
+
+# ---------- self-hosted fonts (SIL OFL 1.1) ----------
+FD = os.path.join(os.path.dirname(__file__), "fonts")
+os.makedirs(os.path.join(PUB, "assets", "fonts"), exist_ok=True)
+for f in os.listdir(FD):
+    if f == "fonts.css":
+        write("assets/fonts.css", open(os.path.join(FD, f)).read())
+    else:
+        shutil.copy(os.path.join(FD, f), os.path.join(PUB, "assets", "fonts", f))
 
 # ---------- script ----------
 write("script.js", open(os.path.join(os.path.dirname(__file__), "script.js")).read())

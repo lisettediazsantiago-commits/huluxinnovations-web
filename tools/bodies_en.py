@@ -241,7 +241,7 @@ ABOUT = dict(
     <ul class="wws-list reveal">
       <li><span class="wws-k">VOCES framework</span><span class="wws-v">Conceptual development: the framework and its four principles are written down.</span></li>
       <li><span class="wws-k">Scholarly dissemination</span><span class="wws-v">Presented at the Alzheimer's Association International Conference (AAIC 2026), July 2026.</span></li>
-      <li><span class="wws-k">Research status</span><span class="wws-v">Conceptual. VOCES has not yet been tested empirically, and empirical evaluation is planned. <span class="preview-note">[Preview only: manuscript status to be confirmed by Lisette before publication.]</span></span></li>
+      <li><span class="wws-k">Research status</span><span class="wws-v">Conceptual. VOCES has not yet been tested empirically, and empirical evaluation is planned. A manuscript describing the framework is under peer review.</span></li>
       <li><span class="wws-k">MemoriGems</span><span class="wws-v">In active development. Not yet available to the public.</span></li>
       <li><span class="wws-k">Founding Families beta testing</span><span class="wws-v">In preparation, anticipated in early 2027, subject to readiness.</span></li>
       <li><span class="wws-k">Collaboration</span><span class="wws-v">We welcome conversations with researchers, academic institutions, and healthcare and community organizations. We will name partners only once agreements are in place.</span></li>
@@ -257,7 +257,7 @@ ABOUT = dict(
     <h2 class="reveal">Who leads HuLux.</h2>
     <div class="leader-grid">
       <article class="leader-card reveal">
-        <h3>Lisette Diaz-Santiago</h3>
+        <h3>Lisette Diaz-Santiago, M.Ed.</h3>
         <p class="role">Founder &amp; Chief Executive Officer, HuLux Innovations LLC<br>Co-Founder, MemoriGems™</p>
         <p class="bio-h">HuLux Innovations</p>
         <p>Lisette leads HuLux's research, innovation and practice. She brings more than 14 years of multidisciplinary professional experience across healthcare, education, organizational leadership, patient experience, project management, and learning and development, with an academic background in psychology and organizational management.</p>
@@ -269,11 +269,6 @@ ABOUT = dict(
       <article class="leader-card reveal">
         <h3>Edwina Castone</h3>
         <p class="role">Chief Operating Officer, HuLux Innovations LLC<br>Co-Founder, MemoriGems™</p>
-        <p class="preview-note">[Preview only: draft for Edwina's review. It will not be published until she approves it.]</p>
-        <p class="bio-h">HuLux Innovations</p>
-        <p>As Chief Operating Officer of HuLux Innovations LLC, Edwina <span class="preview-note">[operational responsibilities, in Edwina's words]</span>.</p>
-        <p class="bio-h">MemoriGems</p>
-        <p>As co-founder of MemoriGems, Edwina brings expertise in learning, family engagement, relationship-centered support and communication. She has shaped MemoriGems from concept to reality, since before it had a name.</p>
       </article>
     </div>
     <div class="cta-row reveal"><a class="btn btn-ghost" href="contact.html">Contact HuLux</a></div>
@@ -575,7 +570,7 @@ CONTACT = dict(
   <div class="wrap">
     <span class="eyebrow reveal">Contact</span>
     <h1 class="reveal">Let's <em>talk.</em></h1>
-    <p class="reveal">Tell us a little about yourself and what you have in mind. For advisory work or speaking, you can also use the forms on the <a class="inline" href="advisory.html#inquire">Advisory</a> and <a class="inline" href="education.html#inquire">Speaking &amp; Workshops</a> pages.</p>
+    <p class="reveal">Share a few details and choose a topic, and we'll reply by email. For advisory work or speaking, you can also use the forms on the <a class="inline" href="advisory.html#inquire">Advisory</a> and <a class="inline" href="education.html#inquire">Speaking &amp; Workshops</a> pages.</p>
   </div>
 </section>
 
@@ -611,7 +606,7 @@ CONTACT = dict(
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="req-note"><span aria-hidden="true">*</span> Required</p>
       <div class="actions">
-        <button class="btn btn-primary" type="submit">Send message</button>
+        <button class="btn btn-primary" type="submit">Send inquiry</button>
         <span class="alt">Prefer email? <a href="mailto:lisettediazsantiago@huluxinnovations.com">lisettediazsantiago@huluxinnovations.com</a></span>
       </div>
       <p class="form-status" role="status" aria-live="polite"></p>

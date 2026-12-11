@@ -957,3 +957,6 @@ body{font-weight:400}
 .leader-card p > span.preview-note{display:inline;padding:1px 6px;border:none;border-radius:3px;background:rgba(201,169,97,.16)}
 /* calmer letter spacing on every small capital label */
 .node .kicker,.branch-label,.vtest-card .q,.sub-eyebrow,.tl-year,.p-stage,.adv-label,.adv-kicker,.adv-brackets .b span,.intake label,.pub .pub-eyebrow,.pillar .en,.c-eyebrow,.edu-eyebrow,.t-label,.fn-tag{letter-spacing:.1em!important}
+/* reduced form caution; a titles-only card keeps its own height */
+.intake .form-caution{text-align:left;max-width:none;margin:6px 0 0;font-size:15px}
+.leaders .leader-card{align-self:start}
