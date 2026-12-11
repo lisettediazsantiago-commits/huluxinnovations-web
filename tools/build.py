@@ -39,9 +39,24 @@ def reduce_forms(html):
     return html
 
 
+def root_links(html):
+    """Spanish pages are also served at /es (no trailing slash), where a relative
+    link such as "contacto.html" would resolve to /contacto. Make every local
+    link and asset on a Spanish page root-relative so it works from any URL."""
+    def fix(m):
+        attr, url = m.group(1), m.group(2)
+        if re.match(r"(?:[a-z]+:|#|/|data:)", url):
+            return m.group(0)
+        url = "/" + url[3:] if url.startswith("../") else "/es/" + url
+        return f'{attr}="{url}"'
+    return re.sub(r'\b(href|src)="([^"]*)"', fix, html)
+
+
 def write(path, text):
     if path.endswith(".html"):
         text = reduce_forms(text).replace("HuLux Innovations, LLC", "HuLux Innovations LLC")
+        if path.startswith("es/"):
+            text = root_links(text)
     full = os.path.join(PUB, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w").write(text)
