@@ -81,7 +81,7 @@ HOME = dict(
 </section>
 
 <!-- FLAGSHIP -->
-<section class="flagship">
+<section class="flagship light">
   <div class="wrap">
     <div class="grid">
       <div class="reveal">
@@ -89,15 +89,14 @@ HOME = dict(
         <h2>MemoriGems<sup class="tm-sup">™</sup></h2>
         <p class="tagline">Because connection is more than memory.</p>
         <p>A voice-first connection platform for people living with early to mild stages of dementia and those who accompany them, whether together or miles apart.</p>
-        <p class="status-line">In active development. Founding Families beta testing is anticipated in early 2027, subject to readiness.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="memorigems.html">About MemoriGems™</a>
+          <a class="btn btn-primary" href="memorigems.html">About MemoriGems<span class="tm-btn">™</span></a>
           <a class="btn btn-ghost" href="https://mymemorigems.com/" target="_blank" rel="noopener">Visit MyMemoriGems.com<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
       </div>
-      <div class="quote-panel reveal">
-        <p>Recognition is supported, never expected.</p>
-        <p class="qp-strong">Connection is the purpose.</p>
+      <div class="mg-card reveal">
+        <p class="mg-q">Recognition is supported, never expected.<span>Connection is the purpose.</span></p>
+        <div class="mg-st"><span class="mg-k">Where it stands</span><p>In active development. Founding Families beta testing is anticipated in early 2027, subject to readiness.</p></div>
       </div>
     </div>
   </div>
